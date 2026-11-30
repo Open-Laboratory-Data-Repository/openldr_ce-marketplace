@@ -76,12 +76,12 @@
     {
       "id": "lab-bench",
       "kind": "plugin",
-      "latestVersion": "0.6.2",
+      "latestVersion": "0.7.0",
       "publisher": "OpenLDR Reference Publisher",
       "summary": "Patient registration, requisitions, reception, testing and laboratory reports.",
-      "path": "bundles/lab-bench-0.6.2",
+      "path": "bundles/lab-bench-0.7.0",
       "signatureFingerprint": "5ac92136598e4f7066ad726b74b5aed339a2d2f94579adf057caff5ed75d7cf5",
-      "ceVersion": ">=0.1.13"
+      "ceVersion": ">=0.1.14"
     }
   ]
 }
