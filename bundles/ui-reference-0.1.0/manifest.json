@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "id": "ui-reference",
+  "version": "0.1.0",
+  "description": "A sample plugin with a page, a dashboard card and a side panel, for checking that they work.",
+  "readme": "# Reference Plugin\n\nA sample for testing. It adds a page under Apps, a dashboard card named Reference card, and a side\npanel named Reference panel. Each shows where it is drawn. It reads the list of reports and keeps\none test note in its own storage. It changes no lab records.\n\nUse it on a test install. Remove it afterward with `openldr plugin remove ui-reference`.",
+  "license": "Apache-2.0",
+  "publisher": {
+    "id": "openldr-ref",
+    "name": "OpenLDR Reference Publisher",
+    "keyFingerprint": "5ac92136598e4f7066ad726b74b5aed339a2d2f94579adf057caff5ed75d7cf5"
+  },
+  "compatibility": {
+    "ceVersion": ">=0.1.12"
+  },
+  "dependencies": [],
+  "capabilities": [
+    {
+      "kind": "host:reports"
+    }
+  ],
+  "source": "local-file",
+  "payload": {
+    "kind": "plugin",
+    "pluginKind": "sink",
+    "wasmSha256": "ae99e2196fc39e2fd8988e396f4e89cc9995632c2489247337e305a2e868868d",
+    "entrypoint": "convert",
+    "entrypoints": [
+      "health_check",
+      "push_aggregate"
+    ],
+    "wasi": true,
+    "limits": {
+      "memoryMb": 256,
+      "timeoutMs": 30000
+    },
+    "ui": {
+      "entry": "ui.html",
+      "sha256": "c753c760f27047a83be185d7efb53f1524e42f3c53a8286ee8a7bd96eac51846",
+      "nav": {
+        "label": "Reference Plugin",
+        "icon": "puzzle",
+        "section": "apps"
+      },
+      "uiSdkVersion": "1",
+      "sites": {
+        "widget": {
+          "title": "Reference card",
+          "height": "small"
+        },
+        "panel": {
+          "title": "Reference panel"
+        }
+      }
+    }
+  },
+  "signature": "8f4b017bf9d5a4a6b72f78545edbc630743d0ffeb5de8380e94c325b858904f1ecc5644a1a8921422a2beed57bf34ae6746e027f2a3ddc31679ccfb7c3e8fc08"
+}

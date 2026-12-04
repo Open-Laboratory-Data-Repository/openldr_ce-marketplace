@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "OpenLDR CE Marketplace",
-  "updatedAt": "2026-11-18T13:00:00.000Z",
+  "updatedAt": "2026-12-04T09:30:00.000Z",
   "packages": [
     {
       "id": "dhis2-sink",
@@ -82,6 +82,16 @@
       "path": "bundles/lab-bench-0.7.0",
       "signatureFingerprint": "5ac92136598e4f7066ad726b74b5aed339a2d2f94579adf057caff5ed75d7cf5",
       "ceVersion": ">=0.1.14"
+    },
+    {
+      "id": "ui-reference",
+      "kind": "plugin",
+      "latestVersion": "0.1.0",
+      "publisher": "OpenLDR Reference Publisher",
+      "summary": "A sample plugin with a page, a dashboard card and a side panel, for checking that they work.",
+      "path": "bundles/ui-reference-0.1.0",
+      "signatureFingerprint": "5ac92136598e4f7066ad726b74b5aed339a2d2f94579adf057caff5ed75d7cf5",
+      "ceVersion": ">=0.1.12"
     }
   ]
 }
