@@ -102,6 +102,16 @@
       "path": "bundles/dsru-import-0.2.2",
       "signatureFingerprint": "40209cf09c44a4dc09403a25ea19f856fdc87d9735405fac4d1943ce3962e461",
       "ceVersion": "*"
+    },
+    {
+      "id": "dsru-content",
+      "kind": "content-pack",
+      "latestVersion": "0.1.3",
+      "publisher": "NPHL DSRU",
+      "summary": "Cleanup ValueSets and the dsru_results dataset for DSRU dashboards.",
+      "path": "bundles/dsru-content-0.1.3",
+      "signatureFingerprint": "40209cf09c44a4dc09403a25ea19f856fdc87d9735405fac4d1943ce3962e461",
+      "ceVersion": "*"
     }
   ]
 }
