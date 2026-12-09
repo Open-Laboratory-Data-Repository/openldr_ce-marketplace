@@ -1,0 +1,691 @@
+<style>
+  /* Colours come from Studio as --openldr-* variables, so light and dark follow Studio.
+     The fallbacks only show in a host that sends none. */
+  :root {
+    --bg: var(--openldr-bg, #f4f7fb);
+    --surface: var(--openldr-surface, #ffffff);
+    --surface-2: var(--openldr-surface-2, #f1f5f9);
+    --text: var(--openldr-text, #0f172a);
+    --muted: var(--openldr-text-muted, #64748b);
+    --border: var(--openldr-border, #e2e8f0);
+    --primary: var(--openldr-primary, #2563eb);
+    --primary-text: var(--openldr-primary-text, #ffffff);
+    --primary-soft: var(--openldr-primary-soft, rgba(37, 99, 235, 0.12));
+    --danger: var(--openldr-danger, #dc2626);
+    --success: var(--openldr-success, #16a34a);
+    --warning: var(--openldr-warning, #d97706);
+    --radius: var(--openldr-radius, 6px);
+    --mono: var(--openldr-mono, ui-monospace, monospace);
+    --pad: 16px;
+  }
+  :root[data-openldr-theme="dark"] { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--openldr-font, system-ui, sans-serif); font-size: 14px;
+    overflow: hidden;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.5; }
+
+  .page { display: flex; flex-direction: column; height: 100%; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px var(--pad); }
+  .head h1 { font-size: 16px; font-weight: 600; margin: 0; }
+  .head .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* Tabs: the bottom rule runs edge to edge, the labels stay inset. */
+  .tabs { display: flex; gap: 4px; padding: 0 var(--pad); border-bottom: 1px solid var(--border); }
+  .tab { padding: 8px 10px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--primary); font-weight: 500; }
+
+  .pane { flex: 1; min-height: 0; overflow: auto; padding: var(--pad); }
+  .pane[hidden] { display: none; }
+
+  .notice { margin: 0 var(--pad); padding: 8px 12px; border-radius: var(--radius); font-size: 13px; border: 1px solid var(--border); }
+  .notice[hidden] { display: none; }
+  .notice.error { border-color: var(--danger); color: var(--danger); }
+  .notice.ok { border-color: var(--success); color: var(--success); }
+  .notice-wrap { padding-top: 8px; }
+  .notice-wrap:empty { display: none; }
+
+  /* Dots menu, the only place actions live. */
+  .menu { position: relative; }
+  .dots { width: 32px; height: 32px; border-radius: var(--radius); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+  .dots:hover, .dots[aria-expanded="true"] { background: var(--surface-2); color: var(--text); }
+  .menu-list { position: absolute; right: 0; top: 36px; z-index: 30; min-width: 200px; max-width: 280px; padding: 4px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .menu-list[hidden] { display: none; }
+  .menu-item { display: block; width: 100%; text-align: left; padding: 7px 10px; border-radius: calc(var(--radius) - 2px); }
+  .menu-item:hover:not(:disabled) { background: var(--surface-2); }
+  .menu-item .hint { display: block; color: var(--muted); font-size: 12px; }
+
+  /* Tables */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { background: var(--surface-2); color: var(--muted); font-weight: 500; font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr.click { cursor: pointer; }
+  tbody tr.click:hover { background: var(--surface-2); }
+  tbody tr.sel { background: var(--primary-soft); }
+  .mono { font-family: var(--mono); font-size: 12px; }
+
+  .fill { min-height: 16rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; color: var(--muted); font-size: 12px; }
+  .fill.small { min-height: 8rem; }
+  .stripes { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); opacity: .1; }
+  .fill span { position: relative; padding: 0 16px; text-align: center; }
+  .spinner { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--primary); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 12px; color: var(--muted); font-size: 12px; }
+  .pager button { width: 28px; height: 28px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid currentColor; }
+  .s-running, .s-waiting, .s-stopping { color: var(--primary); }
+  .s-completed { color: var(--success); }
+  .s-failed { color: var(--danger); }
+  .s-stopped, .s-interrupted { color: var(--warning); }
+
+  /* Settings: label left, input right. */
+  .form { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; row-gap: 12px; max-width: 560px; }
+  .form label { color: var(--muted); font-size: 13px; }
+  .form .help { grid-column: 2; color: var(--muted); font-size: 12px; margin-top: -6px; }
+  .form .help.error { color: var(--danger); }
+  .input { width: 100%; height: 34px; padding: 0 10px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
+  .input:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+  /* A custom picker, since a native select is not used in Studio. */
+  .picker { position: relative; }
+  .picker-btn { width: 100%; height: 34px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-align: left; }
+  .picker-btn .ph { color: var(--muted); }
+  .picker-list { position: absolute; left: 0; right: 0; top: 38px; z-index: 30; padding: 4px; max-height: 240px; overflow: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .picker-list[hidden] { display: none; }
+  .empty-note { color: var(--muted); font-size: 13px; }
+
+  /* Side panel, like a Studio sheet. */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 40; }
+  .scrim[hidden], .sheet[hidden] { display: none; }
+  .sheet { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); z-index: 50; background: var(--surface);
+    border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px var(--pad); border-bottom: 1px solid var(--border); }
+  .sheet-head h2 { font-size: 15px; margin: 0; font-weight: 600; }
+  .sheet-head .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .sheet-tools { display: flex; align-items: center; gap: 2px; }
+  .sheet-body { flex: 1; min-height: 0; overflow: auto; padding: var(--pad); }
+  .facts { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 6px; margin: 0 0 16px; font-size: 13px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .sheet-body h3 { font-size: 13px; font-weight: 600; margin: 16px 0 8px; }
+  .err-box { padding: 8px 12px; border: 1px solid var(--danger); color: var(--danger); border-radius: var(--radius); font-size: 13px; overflow-wrap: anywhere; }
+
+  @media (max-width: 520px) {
+    :root { --pad: 12px; }
+    .hide-sm { display: none; }
+    .form { grid-template-columns: 1fr; row-gap: 6px; }
+    .form .help { grid-column: 1; margin-top: 0; }
+    .form label { margin-top: 6px; }
+  }
+</style>
+
+<div class="page">
+  <div class="head">
+    <div>
+      <h1>DSRU import</h1>
+      <div class="sub">Imports DSRU results from the Lab-Surveillance Database into OpenLDR.</div>
+    </div>
+    <div class="menu" id="head-menu">
+      <button class="dots" aria-haspopup="menu" aria-expanded="false" aria-label="Actions" data-testid="head-menu">&#8943;</button>
+      <div class="menu-list" role="menu" hidden></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-runs" aria-selected="true" data-tab="runs">Runs</button>
+    <button class="tab" role="tab" id="tab-settings" aria-selected="false" data-tab="settings">Settings</button>
+  </div>
+
+  <div class="notice-wrap"><div class="notice" id="notice" role="status" hidden></div></div>
+
+  <div class="pane" id="pane-runs" role="tabpanel" aria-labelledby="tab-runs">
+    <div class="card" id="runs-card"></div>
+  </div>
+
+  <div class="pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="form" id="settings-form">
+      <label id="conn-label">Connector</label>
+      <div id="conn-field"></div>
+      <div class="help" id="conn-help">The Lab-Surveillance Database connection to read from.</div>
+      <label for="offset">UTC offset</label>
+      <input class="input" id="offset" placeholder="+03:00" autocomplete="off" spellcheck="false">
+      <div class="help" id="offset-help">The Lab-Surveillance Database stores local times. Kenya is +03:00.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-head">
+    <div>
+      <h2 id="sheet-title">Import run</h2>
+      <div class="sub" id="sheet-sub"></div>
+    </div>
+    <div class="sheet-tools">
+      <div class="menu" id="sheet-menu">
+        <button class="dots" aria-haspopup="menu" aria-expanded="false" aria-label="Run actions" data-testid="sheet-menu">&#8943;</button>
+        <div class="menu-list" role="menu" hidden></div>
+      </div>
+      <button class="dots" id="sheet-close" aria-label="Close">&#x2715;</button>
+    </div>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</aside>
+
+<script>
+(function () {
+  'use strict';
+  var PAGE_SIZE = 10;
+  var POLL_MS = 5000;
+  var DEFAULT_OFFSET = '+03:00';
+  var ACTIVE = { running: 1, waiting: 1, stopping: 1 };
+  var RESUMABLE = { stopped: 1, failed: 1, interrupted: 1 };
+
+  var api = window.openldr;
+  var state = {
+    tab: 'runs',
+    runs: null,          // null while loading
+    runsError: null,
+    runsPage: 0,
+    allowed: null,       // null while loading
+    settings: { connectorId: '', utcOffset: DEFAULT_OFFSET },
+    draft: { connectorId: '', utcOffset: DEFAULT_OFFSET },
+    openRunId: null,
+    failures: null,
+    failuresPage: 0,
+    busy: false,
+  };
+  var pollTimer = null;
+
+  // ---- small DOM helpers -------------------------------------------------
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'on') for (var ev in attrs.on) n.addEventListener(ev, attrs.on[ev]);
+      else if (attrs[k] !== undefined && attrs[k] !== null && attrs[k] !== false) n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+  function msg(e) { return e && e.message ? e.message : String(e); }
+  function fmtTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  function fmtNum(n) { return typeof n === 'number' ? n.toLocaleString() : ''; }
+  var STATUS_TEXT = { running: 'Running', waiting: 'Waiting for source', stopping: 'Stopping', stopped: 'Stopped',
+    completed: 'Completed', failed: 'Failed', interrupted: 'Interrupted' };
+  function badge(status) { return el('span', { 'class': 'badge s-' + status, text: STATUS_TEXT[status] || status }); }
+
+  // Empty state: diagonal stripes behind a caption. Loading: spinner only, never stripes.
+  var stripeSeq = 0;
+  function striped(text, small) {
+    var id = 'hatch' + (++stripeSeq);
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'stripes'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('fill', 'none');
+    var defs = document.createElementNS(ns, 'defs');
+    var pat = document.createElementNS(ns, 'pattern');
+    pat.setAttribute('id', id); pat.setAttribute('width', '10'); pat.setAttribute('height', '10'); pat.setAttribute('patternUnits', 'userSpaceOnUse');
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M-3 13 15-5M-5 5l18-18M-1 21 17 3'); path.setAttribute('stroke', 'currentColor');
+    pat.appendChild(path); defs.appendChild(pat); svg.appendChild(defs);
+    var rect = document.createElementNS(ns, 'rect');
+    rect.setAttribute('width', '100%'); rect.setAttribute('height', '100%'); rect.setAttribute('fill', 'url(#' + id + ')');
+    svg.appendChild(rect);
+    var box = el('div', { 'class': 'fill' + (small ? ' small' : '') });
+    box.appendChild(svg);
+    box.appendChild(el('span', { text: text }));
+    return box;
+  }
+  function loading(small) { return el('div', { 'class': 'fill' + (small ? ' small' : ''), 'data-testid': 'loading' }, [el('div', { 'class': 'spinner' })]); }
+
+  function pager(page, total, onGo) {
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    var from = total === 0 ? 0 : page * PAGE_SIZE + 1;
+    var to = Math.min(total, (page + 1) * PAGE_SIZE);
+    return el('div', { 'class': 'pager' }, [
+      el('span', { text: from + '-' + to + ' of ' + total.toLocaleString() }),
+      el('button', { 'aria-label': 'Previous page', disabled: page <= 0, text: '‹', on: { click: function () { onGo(page - 1); } } }),
+      el('span', { text: 'Page ' + (page + 1) + ' of ' + pages }),
+      el('button', { 'aria-label': 'Next page', disabled: page >= pages - 1, text: '›', on: { click: function () { onGo(page + 1); } } }),
+    ]);
+  }
+
+  function notice(kind, text) {
+    var n = $('notice');
+    if (!text) { n.hidden = true; return; }
+    n.className = 'notice ' + kind;
+    n.textContent = text;
+    n.hidden = false;
+  }
+
+  // ---- dots menus --------------------------------------------------------
+  function menuOf(rootId) {
+    var root = $(rootId);
+    return { root: root, btn: root.querySelector('.dots'), list: root.querySelector('.menu-list') };
+  }
+  function closeMenus() {
+    ['head-menu', 'sheet-menu'].forEach(function (id) {
+      var m = menuOf(id); m.list.hidden = true; m.btn.setAttribute('aria-expanded', 'false');
+    });
+    closePicker();
+  }
+  function wireMenu(rootId, build) {
+    var m = menuOf(rootId);
+    m.btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = m.list.hidden;
+      closeMenus();
+      if (!open) return;
+      clear(m.list);
+      build().forEach(function (item) {
+        m.list.appendChild(el('button', {
+          'class': 'menu-item', role: 'menuitem', disabled: item.disabled, 'data-testid': item.testid,
+          on: { click: function (ev) { ev.stopPropagation(); closeMenus(); item.run(); } },
+        }, [item.label, item.hint ? el('span', { 'class': 'hint', text: item.hint }) : null]));
+      });
+      m.list.hidden = false;
+      m.btn.setAttribute('aria-expanded', 'true');
+    });
+  }
+  document.addEventListener('click', closeMenus);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    // First Escape closes an open menu. With none open, it closes the side panel.
+    var anyOpen = !menuOf('head-menu').list.hidden || !menuOf('sheet-menu').list.hidden || pickerOpen;
+    closeMenus();
+    if (!anyOpen && !$('sheet').hidden) closeSheet();
+  });
+
+  // ---- data --------------------------------------------------------------
+  function savedConnector() {
+    var id = state.settings.connectorId;
+    if (!id || !state.allowed) return null;
+    for (var i = 0; i < state.allowed.length; i++) if (state.allowed[i].id === id) return state.allowed[i];
+    return null;
+  }
+
+  async function loadRuns() {
+    try {
+      var runs = await api.imports.list();
+      runs = (runs || []).slice().sort(function (a, b) { return String(b.startedAt).localeCompare(String(a.startedAt)); });
+      state.runs = runs;
+      state.runsError = null;
+    } catch (e) {
+      state.runsError = msg(e);
+      if (!state.runs) state.runs = [];
+    }
+    var pages = Math.max(1, Math.ceil(state.runs.length / PAGE_SIZE));
+    if (state.runsPage > pages - 1) state.runsPage = pages - 1;
+    renderRuns();
+    if (state.openRunId) await refreshSheet();
+    schedulePoll();
+  }
+
+  function schedulePoll() {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+    var active = (state.runs || []).some(function (r) { return ACTIVE[r.status]; });
+    if (active) pollTimer = setTimeout(loadRuns, POLL_MS);
+  }
+
+  async function loadSettings() {
+    try {
+      var doc = await api.storage.get('settings', 'import');
+      if (doc && typeof doc === 'object') {
+        state.settings = {
+          connectorId: typeof doc.connectorId === 'string' ? doc.connectorId : '',
+          utcOffset: typeof doc.utcOffset === 'string' && doc.utcOffset ? doc.utcOffset : DEFAULT_OFFSET,
+        };
+      }
+    } catch (e) {
+      notice('error', 'Could not read the saved settings: ' + msg(e));
+    }
+    state.draft = { connectorId: state.settings.connectorId, utcOffset: state.settings.utcOffset };
+  }
+
+  async function loadAllowed() {
+    try {
+      state.allowed = (await api.imports.allowed()) || [];
+    } catch (e) {
+      state.allowed = [];
+      notice('error', 'Could not list the allowed connectors: ' + msg(e));
+    }
+  }
+
+  // ---- runs tab ----------------------------------------------------------
+  function renderRuns() {
+    var card = clear($('runs-card'));
+    if (state.runs === null) { card.appendChild(loading()); return; }
+    if (state.runsError && state.runs.length === 0) {
+      card.appendChild(striped('Could not load import runs: ' + state.runsError));
+      return;
+    }
+    if (state.runs.length === 0) {
+      card.appendChild(striped('No imports yet. Start one from the menu above.'));
+      return;
+    }
+    var rows = state.runs.slice(state.runsPage * PAGE_SIZE, (state.runsPage + 1) * PAGE_SIZE);
+    var tbody = el('tbody');
+    rows.forEach(function (r) {
+      var c = r.counts || {};
+      tbody.appendChild(el('tr', {
+        'class': 'click' + (r.id === state.openRunId ? ' sel' : ''), tabindex: '0', 'data-testid': 'run-row',
+        on: {
+          click: function () { openSheet(r.id); },
+          keydown: function (e) { if (e.key === 'Enter') openSheet(r.id); },
+        },
+      }, [
+        el('td', { text: fmtTime(r.startedAt) }),
+        el('td', { 'class': 'hide-sm', text: r.startedBy || '' }),
+        el('td', {}, [badge(r.status)]),
+        el('td', { 'class': 'num', text: fmtNum(c.imported) }),
+        el('td', { 'class': 'num', text: fmtNum(c.failed) }),
+        el('td', { 'class': 'hide-sm', text: fmtTime(r.finishedAt) }),
+      ]));
+    });
+    card.appendChild(el('div', { 'class': 'scroll' }, [el('table', {}, [
+      el('thead', {}, [el('tr', {}, [
+        el('th', { text: 'Started' }),
+        el('th', { 'class': 'hide-sm', text: 'Started by' }),
+        el('th', { text: 'Status' }),
+        el('th', { 'class': 'num', text: 'Imported' }),
+        el('th', { 'class': 'num', text: 'Failed' }),
+        el('th', { 'class': 'hide-sm', text: 'Finished' }),
+      ])]),
+      tbody,
+    ])]));
+    card.appendChild(pager(state.runsPage, state.runs.length, function (p) { state.runsPage = p; renderRuns(); }));
+  }
+
+  async function startImport() {
+    var conn = savedConnector();
+    if (!conn) { selectTab('settings'); notice('error', 'Choose a connector and save the settings before starting an import.'); return; }
+    if (state.busy) return;
+    state.busy = true;
+    notice('ok', 'Starting the import...');
+    try {
+      var run = await api.imports.start({ connectorId: conn.id, options: { utcOffset: state.settings.utcOffset } });
+      notice('ok', 'Import started from ' + conn.name + '.');
+      selectTab('runs');
+      state.runsPage = 0;
+      await loadRuns();
+      if (run && run.id) openSheet(run.id);
+    } catch (e) {
+      notice('error', 'Could not start the import: ' + msg(e));
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  // ---- side panel --------------------------------------------------------
+  function currentRun() {
+    if (!state.openRunId || !state.runs) return null;
+    for (var i = 0; i < state.runs.length; i++) if (state.runs[i].id === state.openRunId) return state.runs[i];
+    return null;
+  }
+
+  function openSheet(runId) {
+    state.openRunId = runId;
+    state.failures = null;
+    state.failuresPage = 0;
+    $('scrim').hidden = false;
+    $('sheet').hidden = false;
+    renderRuns();
+    renderSheet();
+    refreshSheet();
+  }
+
+  function closeSheet() {
+    state.openRunId = null;
+    state.failures = null;
+    $('scrim').hidden = true;
+    $('sheet').hidden = true;
+    renderRuns();
+  }
+
+  async function refreshSheet() {
+    var id = state.openRunId;
+    if (!id) return;
+    try {
+      var run = await api.imports.status(id);
+      if (run && state.runs) {
+        var found = false;
+        state.runs = state.runs.map(function (r) { if (r.id === run.id) { found = true; return run; } return r; });
+        if (!found) state.runs.unshift(run);
+      }
+      var fails = await api.imports.failures(id);
+      if (state.openRunId !== id) return;
+      state.failures = fails || [];
+    } catch (e) {
+      if (state.openRunId !== id) return;
+      state.failures = state.failures || [];
+      notice('error', 'Could not load the run: ' + msg(e));
+    }
+    var pages = Math.max(1, Math.ceil(state.failures.length / PAGE_SIZE));
+    if (state.failuresPage > pages - 1) state.failuresPage = pages - 1;
+    renderSheet();
+  }
+
+  function renderSheet() {
+    var r = currentRun();
+    var body = clear($('sheet-body'));
+    if (!r) { $('sheet-sub').textContent = ''; body.appendChild(loading()); return; }
+    var c = r.counts || {};
+    $('sheet-title').textContent = 'Import run';
+    $('sheet-sub').textContent = 'Started ' + fmtTime(r.startedAt) + (r.startedBy ? ' by ' + r.startedBy : '');
+    var conn = null;
+    (state.allowed || []).forEach(function (a) { if (a.id === r.connectorId) conn = a; });
+    var facts = [
+      ['Status', badge(r.status)],
+      ['Connector', conn ? conn.name : r.connectorId],
+      ['UTC offset', (r.options && r.options.utcOffset) || DEFAULT_OFFSET + ' (default)'],
+      ['Rows read', fmtNum(c.keys)],
+      ['Imported', fmtNum(c.imported)],
+      ['Failed', fmtNum(c.failed)],
+      ['Records written', fmtNum(c.resources)],
+      ['Finished', r.finishedAt ? fmtTime(r.finishedAt) : '-'],
+      ['Plugin version', r.pluginVersion || ''],
+    ];
+    if (r.waiting) facts.splice(1, 0, ['Waiting since', fmtTime(r.waiting.since) + ' (try ' + r.waiting.attempt + ')']);
+    var dl = el('dl', { 'class': 'facts' });
+    facts.forEach(function (f) {
+      dl.appendChild(el('dt', { text: f[0] }));
+      dl.appendChild(el('dd', {}, [f[1]]));
+    });
+    body.appendChild(dl);
+
+    var lastError = r.lastError || (r.waiting && r.waiting.error);
+    if (lastError) {
+      body.appendChild(el('h3', { text: 'Last error' }));
+      body.appendChild(el('div', { 'class': 'err-box', text: lastError }));
+    }
+
+    body.appendChild(el('h3', { text: 'Failed rows' }));
+    var card = el('div', { 'class': 'card', 'data-testid': 'failures' });
+    body.appendChild(card);
+    if (state.failures === null) { card.appendChild(loading(true)); return; }
+    if (state.failures.length === 0) { card.appendChild(striped('No failed rows.', true)); return; }
+    var stored = state.failures.length;
+    var rows = state.failures.slice(state.failuresPage * PAGE_SIZE, (state.failuresPage + 1) * PAGE_SIZE);
+    var tbody = el('tbody');
+    rows.forEach(function (f) {
+      tbody.appendChild(el('tr', {}, [
+        el('td', { 'class': 'mono', text: f.key }),
+        el('td', { 'class': 'mono', text: f.error }),
+      ]));
+    });
+    card.appendChild(el('div', { 'class': 'scroll' }, [el('table', {}, [
+      el('thead', {}, [el('tr', {}, [el('th', { text: 'Source row (NAME)' }), el('th', { text: 'Reason' })])]),
+      tbody,
+    ])]));
+    card.appendChild(pager(state.failuresPage, stored, function (p) { state.failuresPage = p; renderSheet(); }));
+    if (typeof c.failed === 'number' && c.failed > stored) {
+      body.appendChild(el('p', { 'class': 'empty-note', text: 'Showing the ' + stored.toLocaleString() + ' failed rows OpenLDR kept, of ' + c.failed.toLocaleString() + '.' }));
+    }
+  }
+
+  async function runAction(kind) {
+    var id = state.openRunId;
+    if (!id || state.busy) return;
+    state.busy = true;
+    try {
+      if (kind === 'stop') { await api.imports.stop(id); notice('ok', 'Stopping the import. It finishes the current page first.'); }
+      else { await api.imports.resume(id); notice('ok', 'Import resumed from where it stopped.'); }
+    } catch (e) {
+      notice('error', 'Could not ' + kind + ' the import: ' + msg(e));
+    } finally {
+      state.busy = false;
+    }
+    await loadRuns();
+  }
+
+  // ---- settings tab ------------------------------------------------------
+  var pickerOpen = false;
+  function closePicker() {
+    pickerOpen = false;
+    var list = document.querySelector('#conn-field .picker-list');
+    if (list) list.hidden = true;
+  }
+
+  function renderSettings() {
+    var field = clear($('conn-field'));
+    var help = $('conn-help');
+    if (state.allowed === null) { field.appendChild(el('div', { 'class': 'spinner' })); return; }
+    if (state.allowed.length === 0) {
+      field.appendChild(el('div', { 'class': 'empty-note', 'data-testid': 'no-connector',
+        text: 'No connector is allowed for this plugin. Allow one in Settings > Plugins.' }));
+      help.hidden = true;
+      return;
+    }
+    help.hidden = false;
+    var chosen = null;
+    state.allowed.forEach(function (a) { if (a.id === state.draft.connectorId) chosen = a; });
+    if (state.draft.connectorId && !chosen) {
+      help.textContent = 'The saved connector is no longer allowed for this plugin. Choose another.';
+      help.className = 'help error';
+    } else {
+      help.textContent = 'The Lab-Surveillance Database connection to read from.';
+      help.className = 'help';
+    }
+    var list = el('div', { 'class': 'picker-list', role: 'listbox', hidden: true });
+    state.allowed.forEach(function (a) {
+      list.appendChild(el('button', {
+        'class': 'menu-item', role: 'option', 'aria-selected': String(a.id === state.draft.connectorId),
+        on: { click: function (e) { e.stopPropagation(); state.draft.connectorId = a.id; closePicker(); renderSettings(); } },
+      }, [a.name, a.type ? el('span', { 'class': 'hint', text: a.type }) : null]));
+    });
+    var btn = el('button', {
+      'class': 'picker-btn', 'aria-haspopup': 'listbox', 'aria-labelledby': 'conn-label', 'data-testid': 'conn-picker',
+      on: { click: function (e) {
+        e.stopPropagation();
+        var wasOpen = pickerOpen;
+        closeMenus();
+        pickerOpen = !wasOpen;
+        list.hidden = !pickerOpen;
+      } },
+    }, [
+      chosen ? el('span', { text: chosen.name }) : el('span', { 'class': 'ph', text: 'Choose a connector' }),
+      el('span', { 'aria-hidden': 'true', text: '▾' }),
+    ]);
+    field.appendChild(el('div', { 'class': 'picker' }, [btn, list]));
+  }
+
+  function offsetError(v) {
+    var m = /^[+-](\d\d):(\d\d)$/.exec(v);
+    if (!m || Number(m[1]) > 14 || Number(m[2]) > 59) return 'Use the form +HH:MM, for example +03:00.';
+    return null;
+  }
+
+  function dirty() {
+    return state.draft.connectorId !== state.settings.connectorId || state.draft.utcOffset !== state.settings.utcOffset;
+  }
+
+  async function saveSettings() {
+    var offset = $('offset').value.trim();
+    state.draft.utcOffset = offset;
+    var err = offsetError(offset);
+    var help = $('offset-help');
+    if (err) { help.textContent = err; help.className = 'help error'; notice('error', 'Settings not saved. ' + err); return; }
+    if (!state.draft.connectorId) { notice('error', 'Settings not saved. Choose a connector first.'); return; }
+    try {
+      var doc = { connectorId: state.draft.connectorId, utcOffset: offset };
+      await api.storage.put('settings', 'import', doc);
+      state.settings = { connectorId: doc.connectorId, utcOffset: doc.utcOffset };
+      help.textContent = 'The Lab-Surveillance Database stores local times. Kenya is +03:00.'; help.className = 'help';
+      notice('ok', 'Settings saved.');
+    } catch (e) {
+      notice('error', 'Could not save the settings: ' + msg(e));
+    }
+  }
+
+  // ---- tabs and menus ----------------------------------------------------
+  function selectTab(name) {
+    state.tab = name;
+    document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === name)); });
+    $('pane-runs').hidden = name !== 'runs';
+    $('pane-settings').hidden = name !== 'settings';
+    if (name === 'settings') { $('offset').value = state.draft.utcOffset; renderSettings(); }
+  }
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { notice(); selectTab(t.getAttribute('data-tab')); });
+  });
+
+  wireMenu('head-menu', function () {
+    var conn = savedConnector();
+    var items = [{
+      label: 'Start import', testid: 'menu-start', disabled: state.busy || state.allowed === null,
+      hint: conn ? 'From ' + conn.name + ', UTC ' + state.settings.utcOffset : 'No connector saved. Opens Settings.',
+      run: startImport,
+    }];
+    if (state.tab === 'settings') {
+      items.push({ label: 'Save settings', testid: 'menu-save', hint: dirty() ? 'You have unsaved changes.' : null, run: saveSettings });
+    }
+    items.push({ label: 'Refresh', testid: 'menu-refresh', run: async function () {
+      notice();
+      await Promise.all([loadAllowed(), loadRuns()]);
+      if (state.tab === 'settings') renderSettings();
+    } });
+    return items;
+  });
+
+  wireMenu('sheet-menu', function () {
+    var r = currentRun();
+    var items = [];
+    if (r && (r.status === 'running' || r.status === 'waiting')) items.push({ label: 'Stop', testid: 'menu-stop', hint: 'Finishes the current page, then stops.', disabled: state.busy, run: function () { runAction('stop'); } });
+    if (r && RESUMABLE[r.status]) items.push({ label: 'Resume', testid: 'menu-resume', hint: 'Carries on from the last saved row.', disabled: state.busy, run: function () { runAction('resume'); } });
+    items.push({ label: 'Refresh', testid: 'menu-sheet-refresh', run: refreshSheet });
+    return items;
+  });
+
+  $('offset').addEventListener('input', function () { state.draft.utcOffset = this.value.trim(); });
+  $('scrim').addEventListener('click', closeSheet);
+  $('sheet-close').addEventListener('click', closeSheet);
+
+  // ---- start -------------------------------------------------------------
+  (async function () {
+    renderRuns();
+    await api.ready;
+    await Promise.all([loadSettings(), loadAllowed()]);
+    await loadRuns();
+    if (state.tab === 'settings') renderSettings();
+    document.body.setAttribute('data-openldr-ready', '1');
+  })();
+})();
+</script>
