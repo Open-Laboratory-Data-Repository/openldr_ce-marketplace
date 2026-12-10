@@ -1,0 +1,145 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "kind": "role",
+      "slug": "sample-clerk",
+      "name": "Sample Clerk",
+      "description": "Registers lab requests and records the samples sent to the lab.",
+      "capabilities": [
+        "forms.view",
+        "forms.submit",
+        "forms.void_entries",
+        "patients.view"
+      ]
+    },
+    {
+      "kind": "layout",
+      "key": "collection-site",
+      "name": "Collection site",
+      "startPage": "/forms",
+      "pages": [
+        "/forms",
+        "/patients",
+        "/docs"
+      ],
+      "roles": [
+        "sample-clerk"
+      ]
+    },
+    {
+      "kind": "form",
+      "key": "lab-request",
+      "questionnaire": {
+        "resourceType": "Questionnaire",
+        "name": "LabRequest",
+        "title": "Lab request",
+        "status": "active",
+        "extension": [
+          {
+            "url": "urn:corlix:questionnaire:fhir-resource-type",
+            "valueString": "ServiceRequest"
+          }
+        ],
+        "item": [
+          {
+            "linkId": "requisition",
+            "text": "Requisition number",
+            "type": "string",
+            "required": true,
+            "extension": [
+              {
+                "url": "urn:corlix:questionnaire:fhir-path",
+                "valueString": "ServiceRequest.identifier.value"
+              },
+              {
+                "url": "urn:corlix:questionnaire:field-extras",
+                "valueString": "{\"fhirDiscriminator\":{\"system\":\"urn:openldr:order:requisition\"},\"fhirValueField\":\"value\"}"
+              }
+            ]
+          },
+          {
+            "linkId": "facility",
+            "text": "Referring facility",
+            "type": "string",
+            "required": true,
+            "extension": [
+              {
+                "url": "urn:corlix:questionnaire:fhir-path",
+                "valueString": "ServiceRequest.requester"
+              },
+              {
+                "url": "urn:corlix:questionnaire:field-type",
+                "valueString": "facility"
+              },
+              {
+                "url": "urn:corlix:questionnaire:field-extras",
+                "valueString": "{\"fhirDiscriminator\":{\"type\":\"Organization\"},\"referenceTarget\":\"urn:openldr:cs:facility-registry\"}"
+              }
+            ]
+          },
+          {
+            "linkId": "tests",
+            "text": "Tests requested",
+            "type": "string",
+            "required": true,
+            "repeats": true,
+            "answerValueSet": "urn:openldr:valueset:lab-tests",
+            "extension": [
+              {
+                "url": "urn:corlix:questionnaire:fhir-path",
+                "valueString": "ServiceRequest.code"
+              },
+              {
+                "url": "urn:corlix:questionnaire:field-type",
+                "valueString": "reference"
+              },
+              {
+                "url": "urn:corlix:questionnaire:cardinality",
+                "valueString": "{\"min\":1,\"max\":\"*\"}"
+              },
+              {
+                "url": "urn:corlix:questionnaire:field-extras",
+                "valueString": "{\"referenceMultiple\":true}"
+              }
+            ]
+          },
+          {
+            "linkId": "patient-id",
+            "text": "Patient identifier",
+            "type": "string",
+            "required": true
+          },
+          {
+            "linkId": "patient-name",
+            "text": "Patient name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "linkId": "birth-date",
+            "text": "Date of birth",
+            "type": "date"
+          },
+          {
+            "linkId": "sex",
+            "text": "Sex",
+            "type": "string"
+          },
+          {
+            "linkId": "collected-on",
+            "text": "Date collected",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      "open": [
+        "sample-clerk"
+      ],
+      "submit": [
+        "sample-clerk"
+      ]
+    }
+  ]
+}

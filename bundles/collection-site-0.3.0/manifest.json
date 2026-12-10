@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "type": "content-pack",
+  "id": "collection-site",
+  "version": "0.3.0",
+  "description": "A collection site profile: the Sample Clerk role, its sidebar, and the Lab request form.",
+  "readme": "# Collection site\n\nSets up OpenLDR for a collection site: a clinic or post that takes samples and sends them to a lab.\n\n## What it installs\n\n- **Role Sample Clerk.** It can open forms, submit forms, mark an entry as entered in error, and\n  view patients. Nothing else.\n- **Layout Collection site.** The sidebar shows Forms, Patients and Docs. The first page is Forms.\n  A person whose role is Sample Clerk gets this layout by default.\n- **Form Lab request.** Each submission saves a lab order. It asks for the requisition number, the\n  referring facility, the tests requested, the patient identifier, name, date of birth and sex, and\n  the date collected.\n\nThe form is published. Only Sample Clerk may open and submit it.\n\nThe order keeps the requisition number, the facility and the tests. The patient fields and the date\ncollected are kept in the saved response only. They are not on the order, and the order is not\nlinked to a patient record.\n\nThe Sex field is free text for now. The standard FHIR value set for it does not search yet in\nOpenLDR, so a picker over it would find nothing.\n\nEarlier versions also had a **Samples sent** form. It is gone: OpenLDR cannot save a list of\nsamples sent yet. It comes back with sample tracking.\n\n## Before you install\n\nThis version needs the CE release after 0.1.12. Profile steps and form entries came with it. The\nmanifest still says `>=0.1.12`, because no later CE version number exists yet.\n\nThe person who installs it needs `marketplace.manage` and `roles.manage`, and must hold\n`forms.view`, `forms.submit`, `forms.void_entries` and `patients.view`.\n\nThe install stops if a role with the slug `sample-clerk`, or a layout named \"Collection site\",\nalready exists and this pack did not make it.\n\nThe Lab request picks its tests from the tests switched on at this lab, and its facility from the\nfacility register. Switch on at least one test and import the facility register first, or the\nclerk has nothing to pick and cannot submit.\n\n## After you install\n\nGive the Sample Clerk role to each person who works at the collection site. On their next sign-in\nthey see the three pages, and the Lab request in Forms.\n\nA Sample Clerk sees the entries made at their site on the form's Entries tab. They can mark an\nentry as entered in error, with a reason. The entry stays on record, struck through, and its\nrequisition number can be used again. This cannot be undone.\n\n## Removing it\n\nRemoving the pack deletes the Sample Clerk role and the Collection site layout. It refuses while\nanyone still holds the role, and names them. Take the role away first.\n\nThe Lab request form stays published, with every response. Archive it by hand if you no longer\nwant it.\n",
+  "license": "UNLICENSED",
+  "publisher": {
+    "id": "openldr-ref",
+    "name": "OpenLDR Reference Publisher",
+    "keyFingerprint": "5ac92136598e4f7066ad726b74b5aed339a2d2f94579adf057caff5ed75d7cf5"
+  },
+  "compatibility": {
+    "ceVersion": ">=0.1.12"
+  },
+  "dependencies": [],
+  "capabilities": [],
+  "source": "local-file",
+  "payload": {
+    "kind": "content-pack",
+    "packSha256": "efb1bd998b796aa71cb3a368f9b92c743d4046fabeac2839a7ac5db3da98628c",
+    "steps": [
+      {
+        "kind": "role",
+        "label": "Sample Clerk",
+        "count": 4
+      },
+      {
+        "kind": "layout",
+        "label": "Collection site",
+        "count": 3
+      },
+      {
+        "kind": "form",
+        "label": "Lab request",
+        "count": 1
+      }
+    ]
+  },
+  "signature": "ce28e593f7dc0fe7746e40cd73c2f5e6e6b9294ea286a46b4a834a21575156d9beb322458e85446e90bac8e73612a6abd1a25f1b1b71c28fc4564b8c799dc600"
+}
