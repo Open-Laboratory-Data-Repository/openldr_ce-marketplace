@@ -1,0 +1,684 @@
+{
+  "formatVersion": 1,
+  "steps": [
+    {
+      "kind": "value-set",
+      "resource": {
+        "resourceType": "ValueSet",
+        "id": "dsru-vs-disease",
+        "url": "urn:openldr:dsru:vs:disease",
+        "version": "1",
+        "name": "DsruDisease",
+        "title": "DSRU test name to disease",
+        "status": "active",
+        "expansion": {
+          "timestamp": "2026-11-24T00:00:00Z",
+          "total": 48,
+          "contains": [
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Varicella zoster Virus (Chicken Pox)",
+              "display": "Varicella Zoster (Chicken Pox)"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Varicella Zoster",
+              "display": "Varicella Zoster (Chicken Pox)"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Varicella Zoster (Chicken Pox)",
+              "display": "Varicella Zoster (Chicken Pox)"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Chicken Pox",
+              "display": "Varicella Zoster (Chicken Pox)"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Chicken Pox PCR",
+              "display": "Varicella Zoster (Chicken Pox)"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Mpox",
+              "display": "Mpox"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "MPOX",
+              "display": "Mpox"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Mpox PCR",
+              "display": "Mpox"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "CHOLERA CULTURE",
+              "display": "Cholera"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Cholera",
+              "display": "Cholera"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "CHOLERA",
+              "display": "Cholera"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Culture Results",
+              "display": "Cholera"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Organism Isolated",
+              "display": "Cholera"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Rift Valley Fever",
+              "display": "Rift Valley Fever"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "RVF",
+              "display": "Rift Valley Fever"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Chikungunya",
+              "display": "Chikungunya"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "CHIKUNGUNYA",
+              "display": "Chikungunya"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Dengue Virus",
+              "display": "Dengue"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Dengue PCR",
+              "display": "Dengue"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Dengue",
+              "display": "Dengue"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Rabies",
+              "display": "Rabies"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Influenza",
+              "display": "Influenza"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Yellow Fever Virus",
+              "display": "Yellow Fever"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Yellow Fever",
+              "display": "Yellow Fever"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Zika Virus",
+              "display": "Zika"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Zika",
+              "display": "Zika"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "West Nile Virus",
+              "display": "West Nile Virus"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Marburg",
+              "display": "Marburg"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Marbug virus",
+              "display": "Marburg"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Marburg virus",
+              "display": "Marburg"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Ebola",
+              "display": "Ebola"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "EBOLA",
+              "display": "Ebola"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "EVD",
+              "display": "Ebola"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Ebola VIrus",
+              "display": "Ebola"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Ebola Virus",
+              "display": "Ebola"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Ebola,Marburg",
+              "display": "EVD/Marburg"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Marburg,Ebola",
+              "display": "EVD/Marburg"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "EVD,Marburg",
+              "display": "EVD/Marburg"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Flovirus screen",
+              "display": "Flovirus Screen"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Anthrax",
+              "display": "Anthrax"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Leishmaniasis",
+              "display": "Leishmaniasis"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Hepatitis C Test",
+              "display": "Hepatitis C"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Hanta Virus",
+              "display": "Hantavirus"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Hantavirus",
+              "display": "Hantavirus"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Mayaro Virus",
+              "display": "Mayaro Virus"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Bordetella pertussis DNA",
+              "display": "Pertussis"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "PCR Results",
+              "display": "Other"
+            },
+            {
+              "system": "urn:openldr:dsru:cs:test-name",
+              "code": "Other",
+              "display": "Other"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "value-set",
+      "resource": {
+        "resourceType": "ValueSet",
+        "id": "dsru-vs-result",
+        "url": "urn:openldr:dsru:vs:result",
+        "version": "1",
+        "name": "DsruResult",
+        "title": "DSRU result to Positive, Negative, Invalid or Other",
+        "status": "active",
+        "expansion": {
+          "timestamp": "2026-11-24T00:00:00Z",
+          "total": 17,
+          "contains": [
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "NEG",
+              "display": "Negative"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "POSITIVE",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Positive",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Negative",
+              "display": "Negative"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Invalid",
+              "display": "Invalid"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Vibrio cholerae",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Vibrio cholerae, type 01",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Vibrio cholerae, type 01 Ogawa",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Vibrio cholerae, type 01 Ogawa biotype El Tor",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Resistant",
+              "display": "Other"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Sensitive",
+              "display": "Other"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Indeterminate",
+              "display": "Invalid"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Not detected",
+              "display": "Negative"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Not Detected",
+              "display": "Negative"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "Detected",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "DETECTED",
+              "display": "Positive"
+            },
+            {
+              "system": "urn:openldr:dsru:result",
+              "code": "NOT DETECTED",
+              "display": "Negative"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "value-set",
+      "resource": {
+        "resourceType": "ValueSet",
+        "id": "dsru-vs-county",
+        "url": "urn:openldr:dsru:vs:county",
+        "version": "1",
+        "name": "DsruCounty",
+        "title": "DSRU county (upper case) to county",
+        "status": "active",
+        "expansion": {
+          "timestamp": "2026-11-24T00:00:00Z",
+          "total": 56,
+          "contains": [
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "UASI GISHU",
+              "display": "Uasin Gishu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "USASIN GISHU",
+              "display": "Uasin Gishu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "UASIN-GISHU",
+              "display": "Uasin Gishu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "UASIN GISHU",
+              "display": "Uasin Gishu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MURANG'A",
+              "display": "Murang'a"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MURANG’A",
+              "display": "Murang'a"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MURANGA",
+              "display": "Murang'a"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "TRANS-NZOIA",
+              "display": "Trans Nzoia"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "TRANS NZOIA",
+              "display": "Trans Nzoia"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NAROIK",
+              "display": "Narok"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NAROK",
+              "display": "Narok"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MOMBASA",
+              "display": "Mombasa"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NAIROBI",
+              "display": "Nairobi"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NAKURU",
+              "display": "Nakuru"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KISUMU",
+              "display": "Kisumu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "ELDORET",
+              "display": "Uasin Gishu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KIAMBU",
+              "display": "Kiambu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MACHAKOS",
+              "display": "Machakos"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KAJIADO",
+              "display": "Kajiado"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KILIFI",
+              "display": "Kilifi"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KWALE",
+              "display": "Kwale"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "GARISSA",
+              "display": "Garissa"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "WAJIR",
+              "display": "Wajir"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MANDERA",
+              "display": "Mandera"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MARSABIT",
+              "display": "Marsabit"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "ISIOLO",
+              "display": "Isiolo"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MERU",
+              "display": "Meru"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "THARAKA-NITHI",
+              "display": "Tharaka-Nithi"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "EMBU",
+              "display": "Embu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KITUI",
+              "display": "Kitui"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MAKUENI",
+              "display": "Makueni"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NYANDARUA",
+              "display": "Nyandarua"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NYERI",
+              "display": "Nyeri"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KIRINYAGA",
+              "display": "Kirinyaga"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "LAIKIPIA",
+              "display": "Laikipia"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "SAMBURU",
+              "display": "Samburu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "TURKANA",
+              "display": "Turkana"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "WEST POKOT",
+              "display": "West Pokot"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "SIAYA",
+              "display": "Siaya"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KISII",
+              "display": "Kisii"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NYAMIRA",
+              "display": "Nyamira"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "MIGORI",
+              "display": "Migori"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "HOMA_BAY",
+              "display": "Homa Bay"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "HOMA BAY",
+              "display": "Homa Bay"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "BOMET",
+              "display": "Bomet"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KERICHO",
+              "display": "Kericho"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "BARINGO",
+              "display": "Baringo"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "ELGEYO MARAKWET",
+              "display": "Elgeyo Marakwet"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "NANDI",
+              "display": "Nandi"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "KAKAMEGA",
+              "display": "Kakamega"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "VIHIGA",
+              "display": "Vihiga"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "BUNGOMA",
+              "display": "Bungoma"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "BUSIA",
+              "display": "Busia"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "LAMU",
+              "display": "Lamu"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "TAITA TAVETA",
+              "display": "Taita Taveta"
+            },
+            {
+              "system": "urn:openldr:dsru:county",
+              "code": "TANA RIVER",
+              "display": "Tana River"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "datasets",
+      "tables": [
+        {
+          "name": "dsru_results",
+          "sql": "with attrs as (\n  select lab_request_id,\n    max(value_text) filter (where code = 'county') as county,\n    max(value_text) filter (where code = 'adam-specimen-id') as adam_specimen_id\n  from lab_request_attributes\n  where system = 'urn:openldr:dsru:cs:request-attribute' and code in ('county', 'adam-specimen-id')\n  group by lab_request_id\n),\nbase as (\n  select\n    r.id as row_id,\n    nullif(btrim(r.observation_code), '') as test_name,\n    nullif(btrim(r.text_value), '') as result_raw,\n    -- \"Busia County\" and \"Busia\" are one county. Drop the suffix before mapping.\n    nullif(btrim(regexp_replace(a.county, '\\s+county\\s*$', '', 'i')), '') as county_raw,\n    nullif(btrim(a.adam_specimen_id), '') as adam_specimen_id,\n    p.sex,\n    q.age_years,\n    q.age_days,\n    nullif(btrim(d.performer_display), '') as lab,\n    case when d.effective ~ '^\\d{4}-\\d{2}-\\d{2}' then left(d.effective, 10)::date end as date_tested,\n    -- Local clock time, offset dropped. DATE_TESTED often comes as a date only, and DATE_UPLOADED\n    -- with an offset. Both are local times in the source database, so subtract them as written.\n    case when d.effective ~ '^\\d{4}-\\d{2}-\\d{2}' then left(d.effective, 19)::timestamp end as tested_at,\n    case when d.issued ~ '^\\d{4}-\\d{2}-\\d{2}' then left(d.issued, 19)::timestamp end as issued_at\n  from lab_results r\n  left join diagnostic_reports d on d.id = r.id\n  left join lab_requests q on q.id = r.request_id\n  left join patients p on p.id = r.patient_id\n  left join attrs a on a.lab_request_id = r.request_id\n  where r.source_system = 'dsru'\n),\ntat as (\n  select row_id, extract(epoch from (issued_at - tested_at)) / 86400.0 as days from base\n)\nselect\n  b.row_id,\n  case when b.test_name is null then 'Unknown' else coalesce(vd.display, b.test_name) end as disease,\n  case when b.result_raw is null then 'Unknown' else coalesce(vr.display, 'Other') end as result,\n  case when b.county_raw is null then null else coalesce(vc.display, (\n    -- Capitalise each space-separated word. initcap also capitalises after an apostrophe.\n    select string_agg(upper(left(w, 1)) || lower(substr(w, 2)), ' ' order by n)\n    from regexp_split_to_table(b.county_raw, ' ') with ordinality as t(w, n)\n  )) end as county,\n  case b.sex when 'M' then 'Male' when 'F' then 'Female' else 'Unknown' end as gender,\n  case\n    when b.age_years is null and b.age_days is null then 'Unknown'\n    when b.age_years is null or b.age_years <= 1 then '<1yr'\n    when b.age_years <= 5 then '1–5'\n    when b.age_years <= 17 then '6–17'\n    when b.age_years <= 35 then '18–35'\n    when b.age_years <= 60 then '36–60'\n    else '60+'\n  end as age_group,\n  coalesce(b.lab, 'Unknown') as lab,\n  b.date_tested,\n  to_char(b.date_tested, 'YYYY-MM') as month_tested,\n  case when t.days >= 0 and t.days <= 365 then t.days end as tat_days,\n  b.adam_specimen_id is not null as adam_linked\nfrom base b\njoin tat t on t.row_id = b.row_id\nleft join terminology_codes vd on vd.value_set_url = 'urn:openldr:dsru:vs:disease' and vd.code = b.test_name\nleft join terminology_codes vr on vr.value_set_url = 'urn:openldr:dsru:vs:result' and vr.code = b.result_raw\nleft join terminology_codes vc on vc.value_set_url = 'urn:openldr:dsru:vs:county' and vc.code = upper(b.county_raw)",
+          "indexes": [
+            [
+              "disease"
+            ],
+            [
+              "county"
+            ],
+            [
+              "date_tested"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

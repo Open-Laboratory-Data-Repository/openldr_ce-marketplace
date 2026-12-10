@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "id": "dsru-import",
+  "version": "0.2.2",
+  "description": "Imports NPHL DSRU surveillance results (C_DSRU_DATA) from SQL Server into the OpenLDR warehouse.",
+  "readme": "# DSRU import\n\nImports DSRU surveillance results from the Lab-Surveillance Database (SQL Server table\n`C_DSRU_DATA`) into the OpenLDR warehouse.\n\nIt only reads the source. Each run re-reads the whole table. Every resource id is fixed, so a\nre-run updates records in place.\n\n## What it builds\n\nOne source row is one test result. Rows that share a sample share one Patient, ServiceRequest,\nSpecimen and DiagnosticReport. Each row gets its own Observation.\n\nRequest attributes use the system `urn:openldr:dsru:cs:request-attribute`. Codes: `county`,\n`removed`, `sent-to-adam`, `test-method`, `result-type`.\n\n## Run an import\n\n1. Add a `microsoft-sql` connector to the database. Use a read-only login.\n2. Let the plugin read it: `openldr import allow dsru-import <connector-id>`.\n3. Start it from the DSRU import page, or with\n   `openldr import start --plugin dsru-import --connector <connector-id>`.\n\nOption `utcOffset` (default `+03:00`) is added to source datetimes, which carry no zone.\n\n## Error codes\n\n| Code | Cause |\n|------|-------|\n| `NO_SAMPLE_NUMBER` | The row has no `SAMPLE_NUMBER`. |\n| `NO_TEST_NAME` | The row has no `TEST_NAME`. |\n| `NO_ROW_ID` | The row has no `NAME`. |\n| `ROW_NOT_FOUND` | The row was deleted between reading its key and reading its details. |\n| `INVALID_UTC_OFFSET` | The `utcOffset` option is not `+HH:MM`. Every row in the run fails. |\n",
+  "license": "Apache-2.0",
+  "publisher": {
+    "id": "nphl-dsru",
+    "name": "NPHL DSRU",
+    "keyFingerprint": "40209cf09c44a4dc09403a25ea19f856fdc87d9735405fac4d1943ce3962e461"
+  },
+  "compatibility": {
+    "ceVersion": "*"
+  },
+  "dependencies": [],
+  "capabilities": [
+    {
+      "kind": "host:import"
+    },
+    {
+      "kind": "emit-fhir",
+      "resourceTypes": [
+        "Patient",
+        "ServiceRequest",
+        "Specimen",
+        "DiagnosticReport",
+        "Observation"
+      ]
+    }
+  ],
+  "source": "local-file",
+  "payload": {
+    "kind": "plugin",
+    "pluginKind": "source",
+    "wasmSha256": "aa63c3801bd65cfcc129200ed3a3e0507b827caf95ee6816f8da22f639714afe",
+    "entrypoint": "convert",
+    "entrypoints": [
+      "queries",
+      "map"
+    ],
+    "wasi": true,
+    "limits": {
+      "memoryMb": 256,
+      "timeoutMs": 30000
+    },
+    "ui": {
+      "entry": "ui.html",
+      "sha256": "d8df306ddcd745cf435edc4c799925e559ad235c307941168164fc71737d000c",
+      "nav": {
+        "label": "DSRU import",
+        "icon": "database",
+        "section": "apps"
+      },
+      "uiSdkVersion": "1",
+      "requiredRoles": [
+        "lab_admin"
+      ]
+    },
+    "importSource": {
+      "connectorTypes": [
+        "microsoft-sql"
+      ],
+      "entrypoints": {
+        "queries": "queries",
+        "map": "map"
+      },
+      "sourceSystem": "dsru"
+    }
+  },
+  "signature": "b48fae6944e5ed61284105afb0104d6286d974605f23169413abe6003fe8f4ba260b081ddf60e7da9ac3f97ceb99c9f2e85747992371f15e5fd74b8d0ccc4c0a"
+}
